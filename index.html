@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KELAR</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div id="app">
+
+  <!-- ══════════════════════════════════════════════════════
+       ONBOARDING
+  ══════════════════════════════════════════════════════ -->
+  <div id="onboarding">
+    <div style="width:100%;display:flex;justify-content:center;">
+
+      <!-- Screen 0: Splash -->
+      <div class="ob-screen active" id="ob-0">
+        <div class="splash-logo">KELAR</div>
+        <div class="splash-stat">
+          ⚠ 1 dari 3 mahasiswa Indonesia terlambat lulus karena skripsi stagnan.
+        </div>
+        <div class="splash-tagline">Emang lama, asal rajain.</div>
+        <div class="press-start">► PRESS START ◄</div>
+        <button class="btn btn-yellow" id="btn-start" style="margin-top:16px;padding:14px 32px;font-size:0.55rem;">
+          START
+        </button>
+      </div>
+
+      <!-- Screen 1: Mascot Select -->
+      <div class="ob-screen" id="ob-1">
+        <div class="screen-title">PILIH KARAKTER</div>
+        <div class="screen-sub">Siapa yang akan menemanimu sampai skripsi kelar?</div>
+
+        <div class="char-grid">
+          <div class="char-card selected" data-mascot="dosen">
+            <div class="char-emoji">👨‍🏫</div>
+            <div class="char-name">SI DOSEN</div>
+            <div class="char-desc">Galak, tegas, tapi diam-diam proud sama kamu</div>
+          </div>
+          <div class="char-card" data-mascot="teman">
+            <div class="char-emoji">👫</div>
+            <div class="char-name">SI TEMAN</div>
+            <div class="char-desc">Chaos energy, sama-sama berjuang, always solidaritas</div>
+          </div>
+          <div class="char-card" data-mascot="skripsi">
+            <div class="char-emoji">📄</div>
+            <div class="char-name">SI SKRIPSI</div>
+            <div class="char-desc">Dramatis, posesif, kangen kalau kamu nggak ngerjain</div>
+          </div>
+        </div>
+
+        <div class="card" style="max-width:420px;width:100%;margin-top:4px;">
+          <div class="card-body" id="mascot-preview-text" style="font-style:italic;color:var(--yellow);">
+            "Hmm. Jadi kamu yang akan saya bantu. Jangan harap ini mudah — tapi saya pastikan skripsimu kelar."
+          </div>
+        </div>
+
+        <button class="btn btn-yellow" id="btn-mascot-next" style="padding:12px 28px;">
+          PILIH INI →
+        </button>
+      </div>
+
+      <!-- Screen 2: Profile Setup -->
+      <div class="ob-screen" id="ob-2">
+        <div class="screen-title">PLAYER DATA</div>
+        <div class="screen-sub">Kenalin dulu siapa kamu</div>
+
+        <div style="display:flex;flex-direction:column;gap:12px;width:100%;max-width:420px;">
+          <div class="form-group">
+            <label class="form-label">Nama</label>
+            <input type="text" id="input-name" placeholder="Nama lengkap/panggilan" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Program Studi</label>
+            <input type="text" id="input-major" placeholder="cth. Sasing/Sastra Inggris" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Fakultas</label>
+            <input type="text" id="input-faculty" placeholder="cth. FIB" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Universitas</label>
+            <input type="text" id="input-uni" placeholder="Nama universitas" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Target selesai skripsi</label>
+            <div class="form-row">
+              <select id="input-month" style="flex:1.5;">
+                <option value="01">Januari</option>
+                <option value="02">Februari</option>
+                <option value="03">Maret</option>
+                <option value="04">April</option>
+                <option value="05">Mei</option>
+                <option value="06">Juni</option>
+                <option value="07">Juli</option>
+                <option value="08" selected>Agustus</option>
+                <option value="09">September</option>
+                <option value="10">Oktober</option>
+                <option value="11">November</option>
+                <option value="12">Desember</option>
+              </select>
+              <input type="number" id="input-year" placeholder="2025" value="2025" min="2024" max="2030" style="flex:1;" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Target total halaman skripsi</label>
+            <input type="number" id="input-pages" placeholder="cth. 100" value="100" min="1" />
+          </div>
+        </div>
+
+        <button class="btn btn-filled" id="btn-profile-next" style="padding:12px 28px;margin-top:8px;">
+          LANJUT →
+        </button>
+      </div>
+
+      <!-- Screen 3: Mascot Intro -->
+      <div class="ob-screen" id="ob-3">
+        <div class="intro-mascot" id="intro-mascot-emoji">👨‍🏫</div>
+        <div class="stars">★ ★ ★</div>
+        <div class="card" style="max-width:420px;width:100%;border-color:var(--yellow);">
+          <div class="card-body" id="intro-dialog" style="color:var(--yellow);font-size:1.15rem;font-style:italic;">
+            ...
+          </div>
+        </div>
+        <button class="btn btn-yellow" id="btn-intro-done" style="padding:12px 28px;">
+          MULAI PETUALANGAN! ►
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════
+       MAIN APP
+  ══════════════════════════════════════════════════════ -->
+  <div id="main-app">
+
+    <!-- Left Panel -->
+    <div id="left-panel">
+      <div class="panel-logo">KELAR</div>
+
+      <div class="player-info">
+        <div class="player-name" id="panel-player-name">PLAYER</div>
+        <div class="player-uni" id="panel-player-major" style="color:var(--green);font-size:0.9rem;"></div>
+        <div class="player-uni" id="panel-player-faculty" style="color:var(--yellow);font-size:0.9rem;"></div>
+        <div class="player-uni" id="panel-player-uni"></div>
+      </div>
+
+      <div class="xp-section">
+        <div class="xp-header">
+          <span id="panel-level">LVL 1</span>
+          <span id="panel-xp-label">0 / 200 XP</span>
+        </div>
+        <div class="xp-bar-bg">
+          <div class="xp-bar-fill" id="panel-xp-fill" style="width:0%"></div>
+        </div>
+      </div>
+
+      <div class="mascot-display">
+        <div class="mascot-sprite" id="panel-mascot">👨‍🏫</div>
+        <div class="dialog-bubble">
+          <div class="dialog-text" id="panel-dialog">
+            <span class="dialog-loading">...</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel-stats">
+        <div class="stat-row">
+          <span class="stat-label">🔥 STREAK</span>
+          <span class="stat-value" id="panel-streak">0 DAYS</span>
+        </div>
+        <div class="stat-row">
+          <span class="stat-label">📄 HALAMAN</span>
+          <span class="stat-value" id="panel-pages">0/100</span>
+        </div>
+        <div class="stat-row">
+          <span class="stat-label">✓ QUEST DONE</span>
+          <span class="stat-value" id="panel-quests">0</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Panel -->
+    <div id="right-panel">
+
+      <!-- Top Nav -->
+      <div id="top-nav">
+        <div class="nav-tab active" data-screen="home">🏠 HOME</div>
+        <div class="nav-tab" data-screen="quest">⚔ QUEST</div>
+        <div class="nav-tab" data-screen="badge">🏆 BADGE</div>
+        <div class="nav-tab" data-screen="settings">⚙ SETTINGS</div>
+      </div>
+
+      <!-- Screens -->
+      <div id="screen-container">
+
+        <!-- ── HOME ── -->
+        <div class="screen active" id="screen-home">
+          <div class="screen-title">HOME BASE</div>
+          <div style="font-family:var(--font-vt);font-size:1rem;color:var(--gray);margin-bottom:20px;" id="home-date"></div>
+
+          <!-- Progress Skripsi -->
+          <div class="progress-section">
+            <div class="progress-header">
+              <span class="progress-title">📄 PROGRESS SKRIPSI</span>
+              <span class="progress-count" id="home-progress-pct">0%</span>
+            </div>
+            <div class="progress-bar-bg">
+              <div class="progress-bar-fill" id="home-progress-fill" style="width:0%"></div>
+            </div>
+            <div style="font-family:var(--font-vt);font-size:1rem;color:var(--gray);margin-bottom:8px;" id="home-pages-label">0 / 100 halaman</div>
+            <div class="progress-actions">
+              <input type="number" id="input-pages-home" placeholder="Halaman sekarang" min="0" style="width:140px;" />
+              <button class="btn btn-sm btn-filled" id="btn-update-pages">UPDATE ✓</button>
+            </div>
+          </div>
+
+          <!-- Target -->
+          <div style="font-family:var(--font-pixel);font-size:0.35rem;color:var(--gray);margin-bottom:16px;letter-spacing:1px;" id="home-target"></div>
+
+          <!-- Today's Quests -->
+          <div class="section-label">QUEST HARI INI</div>
+          <div id="home-quests"></div>
+
+          <button class="btn btn-sm" style="margin-top:8px;" onclick="document.querySelector('[data-screen=quest]').click()">
+            LIHAT SEMUA QUEST →
+          </button>
+        </div>
+
+        <!-- ── QUEST ── -->
+        <div class="screen" id="screen-quest">
+          <div class="screen-title">QUEST BOARD</div>
+          <div class="screen-sub">Selesaikan quest untuk mendapat XP</div>
+
+          <button class="btn btn-yellow" id="btn-show-add-quest" style="margin-bottom:16px;">
+            + TAMBAH QUEST BARU
+          </button>
+
+          <!-- Add Quest Form -->
+          <div class="add-quest-form hidden" id="add-quest-form">
+            <div class="section-label" style="margin-top:0;">BUAT QUEST BARU</div>
+            <div class="form-group" style="margin-bottom:10px;">
+              <label class="form-label">Deskripsi quest</label>
+              <input type="text" id="quest-desc-input" placeholder="cth. Revisi Bab 3 Metodologi" />
+            </div>
+            <div class="form-row-inline" style="margin-bottom:10px;">
+              <div class="form-group" style="flex:1;">
+                <label class="form-label">Tipe</label>
+                <select id="quest-type-input">
+                  <option value="main">⚔ MAIN QUEST (+50 XP)</option>
+                  <option value="side">◆ SIDE QUEST (+30 XP)</option>
+                </select>
+              </div>
+              <div class="form-group" style="flex:1;">
+                <label class="form-label">Estimasi waktu</label>
+                <div style="display:flex;gap:4px;align-items:center;">
+                  <button class="btn btn-sm" id="btn-mins-down" type="button">−</button>
+                  <input type="number" id="quest-mins-input" value="30" min="15" max="240" style="text-align:center;width:70px;" />
+                  <button class="btn btn-sm" id="btn-mins-up" type="button">+</button>
+                  <span style="font-family:var(--font-vt);font-size:1rem;color:var(--gray);">menit</span>
+                </div>
+              </div>
+            </div>
+            <div style="display:flex;gap:8px;">
+              <button class="btn btn-filled" id="btn-add-quest">TAMBAHKAN ✓</button>
+              <button class="btn btn-sm" onclick="document.getElementById('add-quest-form').classList.add('hidden')">BATAL</button>
+            </div>
+          </div>
+
+          <!-- Quest Columns -->
+          <div class="quest-grid">
+            <div>
+              <div class="quest-column-title">⚔ MAIN QUEST</div>
+              <div id="quest-main-col"></div>
+            </div>
+            <div>
+              <div class="quest-column-title">◆ SIDE QUEST</div>
+              <div id="quest-side-col"></div>
+            </div>
+          </div>
+
+          <div class="section-label" style="margin-top:8px;">✓ SELESAI</div>
+          <div id="quest-done-col"></div>
+        </div>
+
+        <!-- ── BADGE ── -->
+        <div class="screen" id="screen-badge">
+          <div class="screen-title">ACHIEVEMENTS</div>
+          <div class="screen-sub">Unlock badges dengan menyelesaikan misi skripsimu</div>
+
+          <div class="card gray" style="margin-bottom:16px;">
+            <div class="card-title">MANUAL UNLOCK</div>
+            <div class="card-body" style="margin-bottom:8px;">Centang kalau kamu sudah benar-benar menyelesaikan ini:</div>
+            <div class="manual-badges" id="manual-badges"></div>
+          </div>
+
+          <div class="badge-grid" id="badge-grid"></div>
+        </div>
+
+        <!-- ── SETTINGS ── -->
+        <div class="screen" id="screen-settings">
+          <div class="screen-title">SETTINGS</div>
+          <div class="screen-sub">Konfigurasi KELAR sesuai kebutuhanmu</div>
+
+          <!-- Profile -->
+          <div class="settings-section">
+            <div class="settings-title">PROFIL PLAYER</div>
+            <div class="form-group" style="margin-bottom:10px;">
+              <label class="form-label">Nama</label>
+              <input type="text" id="settings-name" />
+            </div>
+            <div class="form-group" style="margin-bottom:14px;">
+              <label class="form-label">Universitas</label>
+              <input type="text" id="settings-uni" />
+            </div>
+            <button class="btn btn-filled" id="btn-save-settings">SIMPAN PERUBAHAN ✓</button>
+          </div>
+
+          <div class="divider"></div>
+
+          <!-- Danger Zone -->
+          <div class="settings-section">
+            <div class="settings-title" style="color:var(--red);">⚠ DANGER ZONE</div>
+            <div style="font-family:var(--font-vt);font-size:1.05rem;color:var(--gray);margin-bottom:12px;">
+              Reset semua data — XP, quest, badge, dan profil akan dihapus permanen.
+            </div>
+            <button class="btn btn-red" id="btn-reset">RESET SEMUA DATA ⚠</button>
+          </div>
+
+          <div class="divider"></div>
+
+          <!-- Credit -->
+          <div style="text-align:center;font-family:var(--font-vt);font-size:1rem;color:var(--gray-dim);line-height:1.8;">
+            <div style="font-family:var(--font-pixel);font-size:0.4rem;color:var(--yellow);margin-bottom:8px;">KELAR v1.0</div>
+            Made with ☕ untuk semua mahasiswa akhir yang masih berjuang.<br>
+            Emang lama, asal rajain. 💪
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════
+     MODALS
+══════════════════════════════════════════════════════ -->
+
+<!-- Quest Clear -->
+<div class="modal-overlay hidden" id="modal-quest-clear">
+  <div class="modal-box yellow-modal">
+    <div class="modal-title" style="animation:questClear 0.5s ease;">QUEST CLEAR!</div>
+    <div class="modal-emoji">🎉</div>
+    <div class="modal-xp" id="qc-xp">+50 XP</div>
+    <div class="modal-text" id="qc-total-xp" style="font-size:0.9rem;color:var(--gray);"></div>
+    <div id="qc-level-up" style="display:none;font-family:var(--font-pixel);font-size:0.5rem;color:var(--yellow);animation:pulse-glow 1s infinite;"></div>
+    <div class="modal-dialog">
+      <div class="modal-dialog-text" id="qc-dialog">...</div>
+    </div>
+    <button class="btn btn-yellow btn-full" id="btn-close-qc">LANJUT →</button>
+  </div>
+</div>
+
+<!-- Badge Unlock -->
+<div class="modal-overlay hidden" id="modal-badge-unlock">
+  <div class="modal-box yellow-modal">
+    <div class="modal-title">ACHIEVEMENT UNLOCKED!</div>
+    <div class="modal-emoji" id="bu-icon">🏆</div>
+    <div style="font-family:var(--font-pixel);font-size:0.5rem;color:var(--yellow);" id="bu-name"></div>
+    <div class="modal-text" id="bu-desc"></div>
+    <div class="modal-dialog">
+      <div class="modal-dialog-text" id="bu-dialog">...</div>
+    </div>
+    <div class="modal-xp">+100 BONUS XP ✦</div>
+    <button class="btn btn-yellow btn-full" id="btn-close-bu">KEREN! →</button>
+  </div>
+</div>
+
+<!-- Badge Detail -->
+<div class="modal-overlay hidden" id="modal-badge-detail">
+  <div class="modal-box">
+    <div class="modal-emoji" id="bd-icon">🏆</div>
+    <div style="font-family:var(--font-pixel);font-size:0.55rem;color:var(--green);" id="bd-name"></div>
+    <div class="modal-text" id="bd-desc"></div>
+    <button class="btn btn-full" id="btn-close-bd">TUTUP</button>
+  </div>
+</div>
+
+<!-- Relapse -->
+<div class="modal-overlay hidden" id="modal-relapse">
+  <div class="modal-box red-modal">
+    <div class="modal-title" style="color:var(--red);">⚠ COMEBACK!</div>
+    <div class="modal-emoji">😤</div>
+    <div style="font-family:var(--font-pixel);font-size:0.45rem;color:var(--red);text-align:center;" id="relapse-days"></div>
+    <div class="modal-dialog" style="border-color:var(--red);background:var(--red-dim);">
+      <div class="modal-dialog-text" style="color:var(--red);" id="relapse-dialog">...</div>
+    </div>
+    <button class="btn btn-red btn-full" id="btn-close-relapse">KEMBALI BERJUANG ⚔</button>
+  </div>
+</div>
+
+<!-- Simple Modal -->
+<div class="modal-overlay hidden" id="modal-simple">
+  <div class="modal-box">
+    <div class="modal-emoji" id="simple-emoji">📄</div>
+    <div class="modal-title" id="simple-title" style="font-size:0.6rem;"></div>
+    <div class="modal-dialog">
+      <div class="modal-dialog-text" id="simple-text"></div>
+    </div>
+    <button class="btn btn-filled btn-full" id="btn-close-simple">OKE ✓</button>
+  </div>
+</div>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
