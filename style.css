@@ -296,6 +296,19 @@ body::after {
   letter-spacing: 0.5px;
 }
 
+.player-major {
+  font-family: var(--font-vt);
+  font-size: 0.9rem;
+  color: var(--green);
+  margin-top: 2px;
+}
+
+.player-faculty {
+  font-family: var(--font-vt);
+  font-size: 0.9rem;
+  color: var(--yellow);
+  margin-top: 2px;
+}
 .player-uni {
   font-family: var(--font-vt);
   font-size: 1rem;
